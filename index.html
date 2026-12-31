@@ -67,10 +67,27 @@ const CONFIG = {
     "Your smile fixes my worst days",
     "The way you look at me",
     "You feel like home",
-    "Your cute little laugh",
+    "How you handle every situation",
     "You believe in me",
     "You are my safe place",
   ],
+
+  milestone: {
+    date: "DECEMBER 2, 2026",
+    eyebrow: "MOST BEAUTIFUL DAY OF 2026",
+    headline: "PLACED AT INFOSYS!",
+    lines: [
+      "Watching all your late nights, quiet hard work, and silent prayers turn into reality was the proudest moment of my entire year.",
+      "Seeing that smile on your face on 2nd December made my heart fuller than words can ever say. I am so endlessly proud of the woman you are becoming — and this is only the beginning of everything you deserve. ✨",
+    ],
+  },
+
+  lastWalk: {
+    src: "videos/last-walk.mp4",
+    title: "OUR LAST WALK OF 2026",
+    quote: "I don't want to spend our time apart just wishing we were together. I want us to build lives that we're proud of, so that when we finally get to be together, we have even more reasons to smile. ❤️",
+    signoff: "Love you more ❤️😘😘😘😘😘",
+  },
 
   song: {
     url: "https://youtu.be/-YlmnPh-6rE",
@@ -179,6 +196,8 @@ img{outline:1px solid rgba(0,0,0,.08);outline-offset:-1px}
 .t-maroon{--bg:var(--maroon);--ink:var(--ivory);--btnBg:var(--gold);--btnInk:var(--deep);--ctrlBg:rgba(0,0,0,.3)}
 .t-navy  {--bg:var(--navy);--ink:var(--ivory);--btnBg:var(--pink);--btnInk:var(--navy);--ctrlBg:rgba(255,255,255,.14)}
 .t-green {--bg:var(--green);--ink:var(--cream);--btnBg:var(--gold);--btnInk:var(--green);--ctrlBg:rgba(0,0,0,.28)}
+.t-royal {--bg:linear-gradient(155deg,#0D253F 0%,#153A61 52%,#091B30 100%);--ink:var(--ivory);--btnBg:var(--gold);--btnInk:#0D253F;--ctrlBg:rgba(255,255,255,.14)}
+.t-sunset{--bg:linear-gradient(160deg,#3E1020 0%,#752236 48%,#B54D3D 100%);--ink:var(--ivory);--btnBg:var(--gold);--btnInk:var(--deep);--ctrlBg:rgba(0,0,0,.26)}
 
 /* Top progress bars (clickable) */
 .bars{
@@ -410,7 +429,10 @@ img{outline:1px solid rgba(0,0,0,.08);outline-offset:-1px}
 .reasons{display:grid;grid-template-columns:1fr 1fr;gap:2.8cqw;margin-top:3.2cqw;perspective:900px}
 .rcard{
   height:min(24cqw,13.6dvh);position:relative;cursor:pointer;border:0;background:none;padding:0;
+  border-radius:4.2cqw;
 }
+.rcard:focus{outline:none}
+.rcard:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .rcard-inner{
   position:absolute;inset:0;transform-style:preserve-3d;
   transition:transform .65s var(--spring);
@@ -466,6 +488,83 @@ img{outline:1px solid rgba(0,0,0,.08);outline-offset:-1px}
 .yt{margin-top:3cqw;border-radius:4cqw;overflow:hidden;aspect-ratio:16/9;box-shadow:2cqw 2cqw 0 var(--red);background:#000}
 .yt iframe{width:100%;height:100%;border:0;display:block}
 .song-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:3.5cqw}
+
+/* Infosys Dec 2 Milestone Slide */
+.mile-wrap{
+  position:absolute;left:7cqw;right:7cqw;
+  top:calc(env(safe-area-inset-top,0px) + 78px);
+  bottom:calc(env(safe-area-inset-bottom,0px) + 92px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:3;gap:min(2.6cqw,1.6dvh);
+}
+.mile-badge{
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  background:rgba(255,209,102,.16);color:var(--gold);
+  border:1.5px solid rgba(255,209,102,.48);
+  padding:1.4cqw 4.2cqw;border-radius:999px;
+  font:800 min(3.5cqw,1.9dvh) "Plus Jakarta Sans",sans-serif;letter-spacing:.1em;
+}
+.mile-crest{
+  flex:none;width:min(16cqw,8.6dvh);height:min(16cqw,8.6dvh);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FFE394,#E5A93B);
+  color:#0D253F;font-size:min(7.8cqw,4.2dvh);display:grid;place-items:center;
+  box-shadow:0 0 0 2cqw rgba(255,209,102,.18),0 12px 26px rgba(0,0,0,.35);
+}
+.mile-title{font-size:min(14.5cqw,6.2dvh);color:var(--gold);text-shadow:0 6px 24px rgba(0,0,0,.35)}
+.mile-sub{font-size:min(6.4cqw,3.1dvh);color:var(--rose)}
+.mile-card{
+  width:100%;background:rgba(255,244,224,.09);
+  border:1.5px solid rgba(255,209,102,.32);border-radius:4.8cqw;
+  padding:min(4cqw,2.2dvh) 4.8cqw;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 16px 36px rgba(0,0,0,.28);text-align:left;
+}
+.mile-card p{font:400 min(3.9cqw,2.05dvh)/1.52 Lora,Georgia,serif;color:var(--ivory);text-wrap:pretty}
+.mile-card p+p{margin-top:min(2.4cqw,1.3dvh)}
+.mile-cheers{
+  flex:none;margin-top:.5cqw;background:rgba(255,209,102,.16)!important;color:var(--gold)!important;
+  border:1.5px solid rgba(255,209,102,.5)!important;box-shadow:none!important;
+  min-height:40px;padding:7px 18px;font-size:13.5px;
+}
+.slide.active .mile-crest{animation:pop .85s var(--spring) both,beat 2.2s ease-in-out 1s infinite}
+
+/* Our Last Walk of 2026 Video Slide */
+.walk-wrap{
+  position:absolute;left:6.5cqw;right:6.5cqw;
+  top:calc(env(safe-area-inset-top,0px) + 78px);
+  bottom:calc(env(safe-area-inset-bottom,0px) + 92px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(2.8cqw,1.7dvh);z-index:3;
+}
+.walk-head{text-align:center;flex:none}
+.walk-head .pill{font-size:min(3.6cqw,2dvh);padding:1.3cqw 4.2cqw}
+.walk-frame{
+  position:relative;flex:1 1 auto;min-height:0;max-height:41dvh;
+  aspect-ratio:9/15;max-width:60cqw;
+  border-radius:5.2cqw;background:#1a060b;
+  padding:1.5cqw;
+  box-shadow:2cqw 2cqw 0 var(--gold),0 18px 42px rgba(0,0,0,.44);
+}
+.walk-frame .vinner{
+  position:relative;width:100%;height:100%;border-radius:4cqw;overflow:hidden;background:#000;
+}
+.walk-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.walk-ctrls{
+  position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:3;
+}
+.vbtn{
+  width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+  background:rgba(20,5,12,.68);color:#fff;cursor:pointer;
+  display:grid;place-items:center;font-size:16px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:transform .15s ease,background-color .2s ease;
+}
+.vbtn:active{transform:scale(.9)}
+.walk-quote{
+  flex:none;width:100%;background:rgba(255,244,224,.95);color:var(--maroon);
+  border-radius:4.5cqw;padding:min(3.2cqw,1.8dvh) 4.4cqw;
+  box-shadow:0 12px 28px rgba(0,0,0,.28);text-align:center;
+}
+.walk-quote p{font:500 min(3.6cqw,1.95dvh)/1.44 Lora,Georgia,serif;color:#4a0d19;text-wrap:pretty}
+.walk-quote .sig{font-size:min(5.8cqw,3.1dvh);color:var(--red);margin-top:1.2cqw;line-height:1.15}
+.slide.active .walk-frame{animation:pop .85s var(--spring) both,sway 7s ease-in-out 1s infinite}
 
 /* Interactive Hold-My-Hand Slide */
 .hand-zone{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -649,6 +748,14 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-eve
 .fcard .fph{position:relative;aspect-ratio:1/1.02;overflow:hidden}
 .fcard .fph img{width:100%;height:100%;object-fit:cover;display:block}
 .fcard .fph .pill{position:absolute;left:4.8cqw;bottom:4.4cqw;font-size:4cqw;padding:1.6cqw 4.2cqw}
+.fcard .fph .mile-tag{
+  position:absolute;right:4.4cqw;top:4.4cqw;
+  background:rgba(13,37,63,.76);color:var(--gold);
+  border:1px solid rgba(255,209,102,.55);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  padding:1.3cqw 3.4cqw;border-radius:999px;
+  font:800 3.1cqw "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;
+}
 .fcard .fb{
   border-top:2.2cqw solid var(--gold);
   padding:5.5cqw 5.8cqw 10cqw;color:var(--ivory);
@@ -1167,6 +1274,30 @@ S.push({
     </div>`,
 });
 
+// 15. Most Beautiful Day — Dec 2, 2026 Infosys Placement Milestone
+S.push({
+  id: 'infosys', t: 't-royal', hold: true,
+  html: `
+    ${burst('rgba(255,209,102,.28)', 'width:68cqw;height:68cqw;right:-24cqw;top:10%')}
+    ${ring('rgba(255,155,170,.35)', 'width:46cqw;height:46cqw;left:-18cqw;bottom:10%', '4cqw')}
+    ${star('var(--gold)', 'width:11cqw;left:8cqw;top:15%')}
+    ${star('var(--pink)', 'width:9cqw;right:9cqw;bottom:19%;animation-delay:1.1s')}
+    <div class="mile-wrap">
+      <div class="mile-badge rise">✨ ${esc(C.milestone.date)}</div>
+      <div class="mile-crest">🎓</div>
+      <div>
+        <div class="script mile-sub rise" style="--d:.16s">${esc(C.milestone.eyebrow)}</div>
+        <h1 class="anton mile-title rise ch-target" style="--d:.26s;margin-top:1.5cqw">${esc(C.milestone.headline)}</h1>
+      </div>
+      <div class="mile-card rise" style="--d:.44s">
+        ${C.milestone.lines.map(l => `<p>${esc(l)}</p>`).join('')}
+      </div>
+      <button class="btn mile-cheers interactive" onclick="celebrateInfosys()">🥂 So proud of you!</button>
+    </div>
+    ${nextBtn('Next ♡')}`,
+  onEnter: () => addTimer(() => rain(['🎓', '✨', '💛', '🥂', '🎉'], 26), 450),
+});
+
 // 15. Interactive Love Meter
 S.push({
   id: 'meter', t: 't-rose', hold: true,
@@ -1239,7 +1370,37 @@ S.push({
   onLeave: stopSong,
 });
 
-// 18. Interactive "Hold My Hand" (features hand.jpg — leads straight into the letter!)
+// 18. Our Last Walk of 2026 (Video + heartfelt quote)
+S.push({
+  id: 'walk', t: 't-sunset', hold: true,
+  html: `
+    ${star('var(--gold)', 'width:12cqw;left:6cqw;top:14%')}
+    ${ring('rgba(255,209,102,.32)', 'width:48cqw;height:48cqw;right:-20cqw;top:16%', '4cqw')}
+    ${dot('rgba(255,155,170,.22)', 'width:44cqw;height:44cqw;left:-18cqw;bottom:8%')}
+    <div class="walk-wrap">
+      <div class="walk-head rise">
+        <div class="pill">🌅 ${esc(C.lastWalk.title)}</div>
+      </div>
+      <div class="walk-frame interactive">
+        <div class="vinner">
+          <video id="walkVid" src="${esc(C.lastWalk.src)}" playsinline muted loop preload="metadata" onclick="toggleWalkPlay()"></video>
+          <div class="walk-ctrls">
+            <button class="vbtn" id="walkMuteBtn" aria-label="Unmute video" onclick="toggleWalkMute(event)">🔇</button>
+            <button class="vbtn" id="walkPlayBtn" aria-label="Pause video" onclick="toggleWalkPlay(event)">⏸</button>
+          </div>
+        </div>
+      </div>
+      <div class="walk-quote rise" style="--d:.35s">
+        <p>“${esc(C.lastWalk.quote)}”</p>
+        <div class="sig script">${esc(C.lastWalk.signoff)}</div>
+      </div>
+    </div>
+    ${nextBtn('Hold my hand ♡')}`,
+  onEnter: enterWalk,
+  onLeave: leaveWalk,
+});
+
+// 19. Interactive "Hold My Hand" (features hand.jpg — leads straight into the letter!)
 S.push({
   id: 'hand', t: 't-maroon', hold: true,
   html: `
@@ -1356,8 +1517,9 @@ S.push({
     <div class="final interactive">
       <div class="fcard">
         <div class="fph">
-          <img src="${esc(C.heroPhoto.src)}" style="object-position:${C.heroPhoto.pos}" alt="${esc(ME)} and ${esc(HER)}">
+          <img id="finalHeroImg" src="${esc(C.heroPhoto.src)}" style="object-position:${C.heroPhoto.pos}" alt="${esc(ME)} and ${esc(HER)}">
           <div class="pill">OUR ${Y}</div>
+          <div class="mile-tag">🎓 DEC 2 · INFOSYS</div>
         </div>
         <div class="star-seam">${SEAM_STAR}</div>
         <div class="fb">
@@ -1894,6 +2056,47 @@ function stopSong() {
   if (!muted) startAmbientMusic();
 }
 
+/* ================= INFOSYS CELEBRATION & LAST WALK VIDEO ================= */
+function celebrateInfosys() {
+  sfx.chord();
+  rain(['🎓', '✨', '🥂', '💛', '🎉', '❤️'], 52);
+  toast(`So, so proud of you, ${HER}! 🎓✨`, 3000);
+}
+
+function enterWalk() {
+  const v = $('#walkVid');
+  if (!v) return;
+  v.currentTime = 0;
+  v.muted = true;
+  $('#walkMuteBtn').textContent = '🔇';
+  $('#walkPlayBtn').textContent = '⏸';
+  v.play().catch(() => { $('#walkPlayBtn').textContent = '▶'; });
+}
+function leaveWalk() {
+  const v = $('#walkVid');
+  if (!v) return;
+  const wasUnmuted = !v.muted;
+  v.pause();
+  v.muted = true;
+  if (wasUnmuted && !muted) startAmbientMusic();
+}
+function toggleWalkPlay(e) {
+  if (e) e.stopPropagation();
+  const v = $('#walkVid');
+  if (!v) return;
+  if (v.paused) { v.play().catch(() => {}); $('#walkPlayBtn').textContent = '⏸'; }
+  else { v.pause(); $('#walkPlayBtn').textContent = '▶'; }
+}
+function toggleWalkMute(e) {
+  if (e) e.stopPropagation();
+  const v = $('#walkVid');
+  if (!v) return;
+  v.muted = !v.muted;
+  $('#walkMuteBtn').textContent = v.muted ? '🔇' : '🔊';
+  if (!v.muted) { pauseAllMusic(); if (v.paused) { v.play().catch(() => {}); $('#walkPlayBtn').textContent = '⏸'; } }
+  else if (!muted) startAmbientMusic();
+}
+
 /* ================= INTERACTIVE HOLD-MY-HAND SLIDE ================= */
 let handRAF = 0, handProgress = 0, handHolding = false, handDone = false, handPulseT = null;
 function resetHand() {
@@ -2241,23 +2444,39 @@ $('#wishSend').onclick = () => {
 /* Pure Canvas 1080×1920 Keepsake Card PNG Generator */
 async function saveKeepsakeCard() {
   sfx.pop();
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch (_) {}
+  }
   const W = 1080, H = 1920;
   const cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
 
-  // Maroon backdrop
-  ctx.fillStyle = '#5A0E1C';
+  // Deep maroon radial backdrop
+  const bgGrad = ctx.createRadialGradient(W * .5, H * .25, 80, W * .5, H * .5, H * .75);
+  bgGrad.addColorStop(0, '#781427');
+  bgGrad.addColorStop(1, '#3D0814');
+  ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
   // Card rounded clip
-  const cx = 90, cy = 170, cw = 900, ch = 1540, rad = 58;
+  const cx = 84, cy = 148, cw = 912, ch = 1580, rad = 60;
   const roundRect = (x, y, w, h, r) => {
     ctx.beginPath();
     ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
     ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
     ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   };
+
+  // Subtle card drop shadow
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.48)';
+  ctx.shadowBlur = 46;
+  ctx.shadowOffsetY = 20;
+  ctx.fillStyle = '#C8102E';
+  roundRect(cx, cy, cw, ch, rad);
+  ctx.fill();
+  ctx.restore();
 
   ctx.save();
   roundRect(cx, cy, cw, ch, rad);
@@ -2267,23 +2486,41 @@ async function saveKeepsakeCard() {
   ctx.fillStyle = '#C8102E';
   ctx.fillRect(cx, cy, cw, ch);
 
-  // Top photo (860px tall)
-  const phH = 860;
-  try {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = C.heroPhoto.src; });
-    const scale = Math.max(cw / img.naturalWidth, phH / img.naturalHeight);
-    const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+  // Top photo (880px tall) — reuse already-loaded same-origin DOM image so it NEVER fails CORS cache!
+  const phH = 880;
+  let photoImg = $('#finalHeroImg');
+  if (!photoImg || !photoImg.complete || photoImg.naturalWidth === 0) {
+    photoImg = await new Promise(resolve => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = () => resolve(null);
+      i.src = C.heroPhoto.src;
+    });
+  }
+  if (photoImg && photoImg.naturalWidth > 0) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(cx, cy, cw, phH);
+    ctx.clip();
+    const scale = Math.max(cw / photoImg.naturalWidth, phH / photoImg.naturalHeight);
+    const dw = photoImg.naturalWidth * scale, dh = photoImg.naturalHeight * scale;
     const dx = cx + (cw - dw) / 2;
     const dy = cy + (phH - dh) * 0.18;
-    ctx.drawImage(img, dx, dy, dw, dh);
-  } catch (_) {
+    ctx.drawImage(photoImg, dx, dy, dw, dh);
+    ctx.restore();
+  } else {
     ctx.fillStyle = '#7A1628';
     ctx.fillRect(cx, cy, cw, phH);
   }
 
-  // OUR 2026 pill
+  // Subtle dark gradient at bottom of photo so OUR 2026 pill pops
+  const phGrad = ctx.createLinearGradient(0, cy + phH - 180, 0, cy + phH);
+  phGrad.addColorStop(0, 'rgba(0,0,0,0)');
+  phGrad.addColorStop(1, 'rgba(0,0,0,.32)');
+  ctx.fillStyle = phGrad;
+  ctx.fillRect(cx, cy + phH - 180, cw, 180);
+
+  // OUR 2026 pill (bottom-left of photo)
   ctx.fillStyle = '#FFD166';
   roundRect(cx + 42, cy + phH - 102, 232, 62, 31);
   ctx.fill();
@@ -2292,15 +2529,26 @@ async function saveKeepsakeCard() {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(`OUR ${Y}`, cx + 42 + 116, cy + phH - 70);
 
+  // DEC 2 · INFOSYS milestone badge (top-right of photo)
+  ctx.fillStyle = 'rgba(13,37,63,.82)';
+  roundRect(cx + cw - 332, cy + 38, 290, 56, 28);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,209,102,.65)';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.fillStyle = '#FFD166';
+  ctx.font = '800 25px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('✦ DEC 2 · INFOSYS', cx + cw - 187, cy + 67);
+
   // Gold seam bar
   ctx.fillStyle = '#FFD166';
-  ctx.fillRect(cx, cy + phH, cw, 18);
+  ctx.fillRect(cx, cy + phH, cw, 20);
 
   // Bottom decorative shapes
   ctx.fillStyle = 'rgba(0,0,0,.15)';
   ctx.beginPath(); ctx.arc(cx + 90, cy + ch + 40, 260, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 26;
-  ctx.beginPath(); ctx.arc(cx + cw - 40, cy + ch + 20, 210, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 28;
+  ctx.beginPath(); ctx.arc(cx + cw - 36, cy + ch + 26, 215, 0, Math.PI * 2); ctx.stroke();
 
   // Helper 4-point star
   const drawStar = (sx, sy, r, color) => {
@@ -2313,9 +2561,9 @@ async function saveKeepsakeCard() {
     ctx.quadraticCurveTo(sx - r * .14, sy - r * .14, sx, sy - r);
     ctx.fill();
   };
-  drawStar(cx + cw - 110, cy + phH + 8, 72, '#FFF4E0');
-  drawStar(cx + cw - 110, cy + phH + 8, 44, '#C8102E');
-  drawStar(cx + cw * .54, cy + ch - 108, 40, '#FF9BAA');
+  drawStar(cx + cw - 108, cy + phH + 10, 74, '#FFF4E0');
+  drawStar(cx + cw - 108, cy + phH + 10, 45, '#C8102E');
+  drawStar(cx + cw * .53, cy + ch - 84, 38, '#FF9BAA');
 
   // Text content
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -2330,7 +2578,7 @@ async function saveKeepsakeCard() {
     [String(C.dates.value), C.dates.text],
   ];
   cols3.forEach(([v, l], idx) => {
-    const x = cx + 52 + idx * 276;
+    const x = cx + 52 + idx * 278;
     ctx.fillStyle = '#FFD166';
     ctx.font = '86px Anton, Impact, sans-serif';
     ctx.fillText(v, x, cy + phH + 266);
@@ -2348,21 +2596,25 @@ async function saveKeepsakeCard() {
 
   ctx.fillStyle = '#FFD5DF';
   ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(`Happy ${C.nextYear}, my love ❤️`, cx + 52, cy + phH + 540);
+  ctx.fillText(`Happy ${C.nextYear}, my love ❤️  ·  Since Mar 25, 2024`, cx + 52, cy + phH + 544);
   ctx.restore();
 
   // Footer script
   ctx.fillStyle = '#FF9BAA';
   ctx.textAlign = 'center';
-  ctx.font = '700 46px "Dancing Script", cursive';
-  ctx.fillText(`made with all my love, ${ME} ♡`, W / 2, H - 72);
+  ctx.font = '700 48px "Dancing Script", cursive';
+  ctx.fillText(`made with all my love, ${ME} ♡`, W / 2, H - 64);
 
   try {
-    const url = cv.toDataURL('image/png');
+    const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+    const url = blob ? URL.createObjectURL(blob) : cv.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
     a.download = `${ME.toLowerCase()}-${HER.toLowerCase()}-${Y}.png`;
+    document.body.appendChild(a);
     a.click();
+    a.remove();
+    if (blob) setTimeout(() => URL.revokeObjectURL(url), 5000);
     toast(`Saved ${ME} & ${HER}'s ${Y} card 📸`, 3000);
     rain(['📸', '✨', '💖'], 24);
   } catch (err) {
