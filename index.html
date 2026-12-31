@@ -22,7 +22,7 @@ const CONFIG = {
 
   // Optional custom audio: drop an mp3 at music/song.mp3 and set "music/song.mp3" here.
   // Leave "" to enjoy the built-in dreamy music-box melody automatically.
-  music: "",
+  music: "music/song.mp3",
   voiceNote: "",            // e.g. "audio/voice.m4a"
   yourWhatsApp: "917205976252", // digits with country code, no +
 
@@ -1642,7 +1642,8 @@ let actx = null, musicLoop = null, muted = false, useCustomAudio = false;
 const customMusic = C.music ? new Audio(C.music) : null;
 if (customMusic) {
   customMusic.loop = true;
-  customMusic.volume = .55;
+  customMusic.preload = 'auto';
+  customMusic.volume = .85;
   customMusic.addEventListener('canplaythrough', () => { useCustomAudio = true; }, { once: true });
   customMusic.addEventListener('error', () => { useCustomAudio = false; });
 }
@@ -1692,12 +1693,10 @@ const MELODY = [
 let mStep = 0;
 function startAmbientMusic() {
   if (muted) return;
-  if (customMusic && useCustomAudio) {
+  if (customMusic) {
     stopMusicBox();
     customMusic.muted = false;
-    customMusic.play().catch(() => startMusicBox());
-  } else if (customMusic) {
-    customMusic.play().then(() => { useCustomAudio = true; stopMusicBox(); }).catch(() => startMusicBox());
+    customMusic.play().then(() => { useCustomAudio = true; }).catch(() => {});
   } else {
     startMusicBox();
   }
